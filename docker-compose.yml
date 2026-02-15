@@ -1,0 +1,16 @@
+services:
+  d2-to-svg:
+    image: d2-to-svg:latest
+    build:
+      context: .
+    ports:
+      - "9111:8080"
+    environment:
+      - PORT=8080
+      - NODE_ENV=production
+      - MAX_SOURCE_BYTES=200000
+      - RENDER_TIMEOUT_MS=5000
+      - MAX_SVG_BYTES=1000000
+      # Optional: mirror agent d2to.sh defaults
+      # - D2_DEFAULT_ARGS=-t 105 -s
+    restart: unless-stopped
